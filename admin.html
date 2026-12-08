@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إدارة الطلبات – Adam & Neuetalia</title>
+<style>
+@font-face{font-family:Head;src:url(assets/fonts/head-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Head;src:url(assets/fonts/head-arabic.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Script;src:url(assets/fonts/script-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Script;src:url(assets/fonts/script-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Classic;src:url(assets/fonts/classic-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Classic;src:url(assets/fonts/classic-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+:root{--ink:#141117;--muted:#5F5866;--bg:#FAF8FB;--line:#ECE8EE;--field:#DCD5E0;--accent:#CF1C68}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #3DBABF;outline-offset:2px}
+.app{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh}
+aside{flex:1 1 248px;max-width:280px;min-width:220px;background:#141117;color:#fff;padding:28px 20px;display:flex;flex-direction:column;gap:28px}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;padding:0 8px}
+.sub{font-size:14px;color:#BDB6C4;padding:0 8px;margin-top:-24px}
+aside nav{display:flex;flex-direction:column;gap:4px}
+aside nav a{display:block;padding:12px 14px;border-radius:10px;color:#E6E1EA}
+aside nav a.on{background:#2B2630;color:#fff;font-weight:600;box-shadow:inset -4px 0 0 #3DBABF}
+.head h1{font-family:Head,sans-serif}
+.logo img{width:180px;display:block}
+.foot{margin-top:auto;padding:12px 8px;border-top:1px solid #2B2630;font-size:14px;color:#BDB6C4}
+main{flex:999 1 640px;min-width:0;padding:32px 40px 48px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.head h1{margin:0;font-size:32px;font-weight:600;display:inline}
+.badge{font-size:13px;font-weight:600;background:#FFF0D6;color:#6B4200;border-radius:999px;padding:3px 12px;margin-inline-start:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;border:1.5px solid var(--field);background:#fff;color:var(--ink)}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.list{flex:1 1 460px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.3fr) 110px;gap:12px;align-items:center;width:100%;min-height:56px;padding:10px 20px;border:0;border-top:1px solid #ECE8EE;text-align:right;font-size:15px;color:var(--ink);background:#fff}
+.row.h{background:#F4F1F6;font-size:14px;font-weight:600;color:var(--muted);min-height:0;padding:12px 20px;border-top:0}
+.row[aria-pressed=true]{background:#FFF0F6;box-shadow:inset -4px 0 0 var(--accent)}
+.pill{display:inline-block;text-align:center;font-size:13px;font-weight:600;border-radius:999px;padding:3px 12px}
+.detail{flex:1 1 400px;min-width:0;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:20px}
+.detail h2{margin:0;font-size:22px;font-weight:600}
+.detail h3{margin:0 0 8px;font-size:16px;font-weight:600}
+.dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pv{min-height:170px;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;font-weight:500}
+.file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.file .t{flex:none;min-width:48px;text-align:center;font-size:13px;font-weight:700;background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px}
+.file .n{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.file .n b{font-size:14px;overflow-wrap:anywhere;text-align:right}
+.file .n span{font-size:13px;color:var(--muted)}
+.dl{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:14px}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.moves button{min-height:44px;border-radius:10px;font-size:15px;font-weight:600;border:1.5px solid var(--field);background:#fff;color:var(--ink)}
+@media(max-width:640px){aside{max-width:none;flex-basis:100%;padding:14px;gap:10px}.sub,.foot{display:none}aside nav{flex-direction:row;overflow-x:auto}aside nav a{white-space:nowrap;padding:8px 12px}.logo img{width:130px}main{padding:24px 16px}.row{grid-template-columns:56px 1fr 96px}.row span:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><img src="assets/logo-light.webp" width="180" height="56" alt="Adam &amp; Neuetalia"></div>
+  <div class="sub">لوحة فريق الإنتاج</div>
+  <nav aria-label="التنقل">
+    <a href="customer.html">عرض المتجر</a><a href="#" class="on">الطلبات</a><a href="#">المنتجات وخيارات التخصيص</a><a href="#">ملفات الإنتاج</a><a href="#">الترجمات واللغات</a><a href="#">الإعدادات</a>
+  </nav>
+  <div class="foot">الألمانية · الإنجليزية · العربية</div>
+</aside>
+<main>
+  <div class="head"><div><h1>الطلبات</h1><span class="badge">بيانات تجريبية</span></div><div id="summary" style="font-size:15px;color:var(--muted)"></div></div>
+  <div class="chips" id="chips" role="group" aria-label="تصفية حسب الحالة"></div>
+  <div class="cols">
+    <section class="list" id="list" aria-label="قائمة الطلبات"></section>
+    <section class="detail" id="detail" aria-label="تفاصيل الطلب"></section>
+  </div>
+</main>
+</div>
+
+<script>
+const STATUS = [
+ {k:'new',l:'جديد',bg:'#DCE8FA',fg:'#123D78'},
+ {k:'inprod',l:'قيد التنفيذ',bg:'#FFE7B8',fg:'#6B4200'},
+ {k:'ready',l:'جاهز للشحن',bg:'#D5EEDB',fg:'#17522A'},
+ {k:'shipped',l:'تم الشحن',bg:'#E8E2DB',fg:'#3E3731'}
+];
+const SB = Object.fromEntries(STATUS.map((s) => [s.k, s]));
+const FS = "Script,cursive", FC = "Classic,serif", FM = "Head,sans-serif";
+const WOOD = 'background:repeating-linear-gradient(92deg,rgba(110,70,35,.10) 0 2px,transparent 2px 8px),linear-gradient(135deg,#DDBD8F,#C99C68);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);';
+const CREAM = 'background:#F3E9D8;border:1px solid #E2D6C6;';
+const ORDERS = [
+ {id:'1048',c:'Anna Weber',d:'13.11.2026',p:'لوحة خشبية بنقش ليزر',wood:1,main:'Anna & Jonas',sub:'14.02.2026',f:FS,sz:54,
+  fields:[['النص','Anna & Jonas'],['التاريخ','14.02.2026'],['الخط','مخطوط'],['الحجم','متوسط'],['لغة الزبون','الألمانية']],
+  files:[['SVG','order-1048-engrave.svg','ملف الحفر بالليزر (النص محوّل إلى مسارات)'],['PNG','order-1048-preview.png','صورة المعاينة التي وافق عليها الزبون']]},
+ {id:'1047',c:'Lukas Schmidt',d:'12.11.2026',p:'باقة ورد',main:'Für Mama',sub:'',f:FC,sz:40,
+  fields:[['لون الشريط','عنابي'],['العبارة','Für Mama'],['الخط','كلاسيكي'],['لغة الزبون','الألمانية']],
+  files:[['PDF','order-1047-ribbon.pdf','ملف طباعة الشريط بالقياس الفعلي'],['PNG','order-1047-preview.png','صورة المعاينة']]},
+ {id:'1046',c:'فاطمة السيد',d:'11.11.2026',p:'كوب مخصص',main:'فاطمة',sub:'',f:FS,sz:54,
+  fields:[['النص','فاطمة'],['الخط','مخطوط'],['لون الكوب','أبيض'],['صورة مرفوعة','نعم (ملف أصلي محفوظ)'],['لغة الزبون','العربية']],
+  files:[['PNG','order-1046-print-300dpi.png','ملف الطباعة بدقة 300 DPI'],['PDF','order-1046-print.pdf','نسخة PDF للطباعة']]},
+ {id:'1045',c:'Mia Hoffmann',d:'10.11.2026',p:'بوكس هدايا',main:'Alles Gute zum Geburtstag!',sub:'',f:FC,sz:30,
+  fields:[['المحتويات','شوكولاتة، شمعة، بطاقة'],['الرسالة','Alles Gute zum Geburtstag!'],['لغة الزبون','الألمانية']],
+  files:[['PDF','order-1045-card.pdf','بطاقة الرسالة جاهزة للطباعة']]},
+ {id:'1044',c:'Jonas Becker',d:'09.11.2026',p:'دبدوب باسم',main:'Emil',sub:'',f:FM,sz:46,
+  fields:[['الاسم','Emil'],['لون الدبدوب','بني'],['لغة الزبون','الإنجليزية']],
+  files:[['PNG','order-1044-name.png','ملف الاسم للتطريز أو الطباعة']]}
+];
+const state = { sel: '1048', filter: 'all', status: {1048:'new',1047:'inprod',1046:'ready',1045:'shipped',1044:'new'} };
+const $ = (id) => document.getElementById(id);
+const pill = (k) => '<span class="pill" style="background:' + SB[k].bg + ';color:' + SB[k].fg + '">' + SB[k].l + '</span>';
+
+function render() {
+  const count = (k) => ORDERS.filter((o) => k === 'all' || state.status[o.id] === k).length;
+  $('summary').textContent = count('new') + ' طلبات جديدة من أصل ' + ORDERS.length;
+  $('chips').innerHTML = [{k:'all',l:'الكل'}].concat(STATUS).map((s) => '<button type="button" data-filter="' + s.k + '" aria-pressed="' + (state.filter === s.k) + '">' + s.l + ' (' + count(s.k) + ')</button>').join('');
+  const rows = ORDERS.filter((o) => state.filter === 'all' || state.status[o.id] === state.filter);
+  $('list').innerHTML = '<div class="row h"><span>الرقم</span><span>الزبون</span><span>المنتج</span><span>الحالة</span></div>' +
+    (rows.length ? rows.map((o) => '<button type="button" class="row" data-sel="' + o.id + '" aria-pressed="' + (o.id === state.sel) + '"><span dir="ltr" style="text-align:right;font-weight:600">#' + o.id + '</span><span dir="auto">' + o.c + '</span><span>' + o.p + '</span>' + pill(state.status[o.id]) + '</button>').join('') : '<div style="padding:32px 20px;color:var(--muted)">لا توجد طلبات بهذه الحالة.</div>');
+  const o = ORDERS.find((x) => x.id === state.sel), st = state.status[o.id];
+  $('detail').innerHTML =
+    '<div class="dh"><div><h2>طلب <span dir="ltr">#' + o.id + '</span></h2><span dir="auto" style="color:var(--muted)">' + o.c + ' · ' + o.d + '</span></div>' + pill(st) + '</div>' +
+    '<div class="pv" style="' + (o.wood ? WOOD : CREAM) + '"><div dir="auto" style="font-family:' + o.f + ';font-size:' + o.sz + 'px;line-height:1.2;text-align:center;overflow-wrap:anywhere;color:' + (o.wood ? '#5B3A1F' : '#3B2A1C') + (o.wood ? ';text-shadow:0 1px 0 rgba(255,255,255,.38)' : '') + '">' + o.main + '</div>' +
+    (o.sub ? '<div dir="auto" style="font-family:' + FM + ';font-size:18px;color:#5B3A1F;opacity:.85">' + o.sub + '</div>' : '') + '</div>' +
+    '<div><h3>' + o.p + ': تفاصيل التخصيص</h3><dl>' + o.fields.map((f) => '<dt>' + f[0] + '</dt><dd dir="auto">' + f[1] + '</dd>').join('') + '</dl></div>' +
+    '<div><h3>ملفات الإنتاج</h3>' + o.files.map((f) => '<div class="file"><span class="t" dir="ltr">' + f[0] + '</span><div class="n"><b dir="ltr">' + f[1] + '</b><span>' + f[2] + '</span></div><button type="button" class="dl">تنزيل</button></div>').join('') + '</div>' +
+    '<div><h3>نقل الطلب إلى</h3><div class="moves">' + STATUS.map((s) => '<button type="button" data-move="' + s.k + '"' + (st === s.k ? ' style="border:2px solid ' + s.fg + ';background:' + s.bg + ';color:' + s.fg + '"' : '') + '>' + s.l + '</button>').join('') + '</div></div>';
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.dl')) { e.target.textContent = 'في النظام الفعلي'; return; }
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.filter) state.filter = b.dataset.filter;
+  else if (b.dataset.sel) state.sel = b.dataset.sel;
+  else if (b.dataset.move) state.status[state.sel] = b.dataset.move;
+  else return;
+  render();
+});
+render();
+</script>
+</body>
+</html>
